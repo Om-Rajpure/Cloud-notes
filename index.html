@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Notes PRO</title>
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <!-- html2pdf for Export feature -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="light-mode">
+
+  <!-- LANDING PAGE SECTION -->
+  <div id="homeSection" class="home-container">
+    <div class="hero-content">
+      <span class="material-icons-outlined hero-icon">cloud_done</span>
+      <h1>Cloud Notes PRO</h1>
+      <p>Your ultimate workspace for organizing ideas, tasks, and creativity seamlessly.</p>
+      <div class="hero-buttons">
+        <button id="getStartedBtn" class="btn primary btn-lg">
+          Get Started <span class="material-icons-outlined">arrow_forward</span>
+        </button>
+      </div>
+      <div class="hero-features">
+        <span><span class="material-icons-outlined">verified</span> Auto-Sync</span>
+        <span><span class="material-icons-outlined">verified</span> Smart Filters</span>
+        <span><span class="material-icons-outlined">verified</span> Secure</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATION SECTION (Hidden by default) -->
+  <div id="authSection" class="auth-container hidden">
+    <div class="auth-box">
+      <div class="auth-header">
+        <h2 id="authTitle">Login to Cloud Notes</h2>
+        <p id="authSubtitle">Enter your credentials to access your notes.</p>
+      </div>
+      <form id="authForm">
+        <input type="email" id="emailInput" placeholder="Email Address" required>
+        <input type="password" id="passwordInput" placeholder="Password" required>
+        <button type="submit" id="authSubmitBtn" class="btn primary full-width">Login</button>
+      </form>
+      <div class="auth-toggle">
+        <p id="toggleText">Don't have an account? <a href="#" id="toggleAuthBtn">Sign Up</a></p>
+      </div>
+      <p id="authError" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION (Hidden by default) -->
+  <div id="dashboardSection" class="dashboard-container hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="material-icons-outlined">cloud_done</span>
+        <h2>Cloud Notes</h2>
+      </div>
+
+      <div class="user-profile">
+        <span class="material-icons-outlined avatar">account_circle</span>
+        <span id="userEmailDisplay">user@email.com</span>
+        <button id="logoutBtn" class="icon-btn" title="Logout">
+          <span class="material-icons-outlined">logout</span>
+        </button>
+      </div>
+
+      <div class="analytics">
+        <h3>Analytics Dashboard</h3>
+        <div class="stat-box">
+          <span>Total Notes</span>
+          <strong id="totalNotesCount">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Created Today</span>
+          <strong id="todayNotesCount">0</strong>
+        </div>
+        <!-- Categories count -->
+        <div id="categoryStats" class="category-stats"></div>
+      </div>
+
+      <button id="exportNotesBtn" class="btn outline-btn full-width">
+        <span class="material-icons-outlined">picture_as_pdf</span> Export to PDF
+      </button>
+      <button id="exportTextBtn" class="btn outline-btn full-width" style="margin-top:10px;">
+        <span class="material-icons-outlined">description</span> Export to TXT
+      </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Navbar -->
+      <header class="top-nav">
+        <div class="search-bar">
+          <span class="material-icons-outlined">search</span>
+          <input type="text" id="searchInput" placeholder="Search your notes...">
+        </div>
+
+        <div class="nav-actions">
+          <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode">
+            <span class="material-icons-outlined">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Editor Section -->
+      <section class="editor-section">
+        <div class="editor-card glass">
+          <input type="text" id="noteTitle" class="editor-title" placeholder="Note Title...">
+
+          <textarea id="noteBody" class="editor-body" placeholder="Write something awesome..."></textarea>
+
+          <div class="editor-tools">
+            <!-- Left Tools -->
+            <div class="tools-group">
+              <select id="noteCategory" class="tool-select">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+              </select>
+
+              <input type="color" id="noteColor" class="tool-color" value="#ffffff" title="Note Background Color">
+
+              <button id="pinToggleBtn" class="icon-btn tool-btn" title="Pin Note">
+                <span class="material-icons-outlined">push_pin</span>
+              </button>
+
+              <button id="voiceBtn" class="icon-btn tool-btn" title="Voice to Text">
+                <span class="material-icons-outlined">mic</span>
+              </button>
+
+
+              <label class="reminder-tool" title="Set Reminder">
+                <span class="material-icons-outlined">alarm</span>
+                <input type="datetime-local" id="reminderInput">
+              </label>
+            </div>
+
+            <!-- Right Tools (Simulated AI & Save) -->
+            <div class="tools-group right">
+              <div class="ai-tools dropdown-hover">
+                <button class="btn ai-btn">✨ AI Magic</button>
+                <div class="dropdown-content">
+                  <button id="btnSummarize">Summarize Note</button>
+                  <button id="btnGenTitle">Generate Title</button>
+                  <button id="btnImprove">Improve Writing</button>
+                </div>
+              </div>
+
+              <span id="syncStatus" class="sync-status">All changes saved</span>
+
+              <button id="saveNoteBtn" class="btn primary">
+                <span class="material-icons-outlined">save</span> Add Note
+              </button>
+
+              <!-- Hidden input to store current note ID for editing -->
+              <input type="hidden" id="editingNoteId" value="">
+            </div>
+          </div>
+          <!-- Image Preview Area -->
+          <div id="imagePreviewContainer" class="hidden">
+            <img id="imagePreview" src="" alt="Preview">
+            <button id="removeImageBtn" class="icon-btn">
+              <span class="material-icons-outlined">close</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtering & Sorting -->
+      <div class="controls-bar">
+        <div class="filter-group">
+          <select id="filterCategory" class="tool-select">
+            <option value="All">All Categories</option>
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+          </select>
+        </div>
+        <div class="sort-group">
+          <select id="sortSelect" class="tool-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="pinned">Pinned First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Notes Grid View -->
+      <section id="notesGrid" class="notes-grid">
+        <!-- Notes will be injected here via JS -->
+      </section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <span class="material-icons-outlined empty-icon">note_alt</span>
+        <h3>No notes yet</h3>
+        <p>Create your first note above to get started.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modals & Alerts -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
